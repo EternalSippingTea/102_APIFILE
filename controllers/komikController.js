@@ -39,7 +39,7 @@ async function create(req, res) {
             sinopsis,
             tahun_terbit,
             penulis_id,
-            genre_id
+            genre_ids
         } = req.body;
 
         const penulis = await
