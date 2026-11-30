@@ -120,7 +120,7 @@ async function update(req, res) {
             });
         }
 
-        await Komik.update({
+        await komik.update({
             judul,
             sinopsis,
             tahun_terbit,
