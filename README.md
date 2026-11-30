@@ -19,3 +19,18 @@ DELETE - DELETE :
 <img width="1917" height="723" alt="image" src="https://github.com/user-attachments/assets/aadac4a4-ba08-4d67-bda0-f969620edee7" />
 
 
+KOMIK SECTION :
+CREATE - POST :
+<img width="1917" height="1070" alt="image" src="https://github.com/user-attachments/assets/3140ef4b-5326-491a-ab27-de07a115da07" />
+
+SELECT ALL - GET :
+<img width="1917" height="1033" alt="image" src="https://github.com/user-attachments/assets/3d7a489c-0a0a-4775-9fea-06c16ca0b7b1" />
+
+UPDATE - PUT :
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/369e1936-7cad-4339-8a9a-07b1e120e8ad" />
+
+DELETE - DELETE : 
+<img width="1917" height="760" alt="image" src="https://github.com/user-attachments/assets/3ab68a33-6a0f-4cf6-ae7c-d81f42a42f56" />
+
+
+
