@@ -32,18 +32,24 @@ async function getAll(req, res) {
     }
 }
 
-async function getKomikById(req, res) {
-    const { id } = req.params;
+async function create(req, res) {
     try {
-        const komik = await db.Komik.findByPk(id);
-        if (!komik) {
-            return res.status(404).json({ error: 'Komik not found.' });
+        const {
+            judul,
+            sinopsis,
+            tahun_terbit,
+            penulis_id,
+            genre_id
+        } = req.body;
+
+        const penulis = await
+        Penulis.findByPk(penulis_id);
+        if (!penulis) {
+            return res.status(404).json({
+                message: "Penulis tidak ditemukan."
+            });
         }
-        res.status(200).json(komik);
-    } catch (error) {
-        console.error('Error fetching komik by ID:', error.message);
-        res.status(500).json({ error: 'Failed to fetch komik by ID' });
-    }
+
 }
 
 async function createKomik(req, res) {
