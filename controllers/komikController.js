@@ -50,58 +50,53 @@ async function create(req, res) {
             });
         }
 
-}
+        const gambar = req.file
+        ? req.file.filename
+        : null;
 
-async function createKomik(req, res) {
-    const { title, description, author } = req.body;
-    try {
-        const newKomik = await db.Komik.create({ title, description, author });
-        res.status(201).json(newKomik);
+        const komik = await Komik.create({
+            judul,
+            sinopsis,
+            tahun_terbit,
+            gambar,
+            penulis_id
+        });
+
+        if (genre_ids && genre_ids.length > 0) {
+            const genres = await Genre.findAll({
+                where: {
+                    id: genre_ids
+                }
+            });
+
+            await komik.setGenre(genres);
+        }
+
+        const result = await Komik.findByPk(komik.id, {
+            include: [ 
+                {
+                    model: Penulis,
+                    as: "penulis"
+                },
+                {
+                    model: Genre,
+                    as: "genre",
+                    through: {
+                        attributes: []
+                    }
+                }
+            ]
+        });
+
+        return res.status(201).json({
+            message: "Komik berhasil ditambahkan.",
+            data: result
+        });
+
     } catch (error) {
-        console.error('Error creating komik:', error.message);
-        res.status(500).json({ error: 'Failed to create komik.' });
+        return res.status(500).json({
+            message: error.message
+        });
     }
 }
 
-async function updateKomik(req, res) {
-    const { id } = req.params;
-    const { title, description, author } = req.body;
-
-    try {
-        const komik = await db.Komik.findByPk(id);
-        if (!komik) {
-            return res.status(404).json({ error: 'Komik not found.' });
-        }
-        komik.title = title;
-        komik.description = description;
-        komik.author = author;
-        await komik.save();
-        res.status(200).json(komik);
-    } catch (error) {
-        console.error('Error updating komik:', error.message);
-        res.status(500).json({ error: 'Failed to update komik.' });
-    }   
-}
-
-async function deleteKomik(req, res) {
-    const { id } = req.params;
-    try {
-        const komik = await db.Komik.findByPk(id);
-        if (!komik) {
-            return res.status(404).json({ error: 'Komik not found.' });
-        }
-        await komik.destroy();
-        res.status(200).json({ message: 'Komik deleted successfully.' });
-    } catch (error) {
-        console.error('Error deleting komik:', error.message);
-        res.status(500).json({ error: 'Failed to delete komik.' });
-    }
-}
-
-module.exports = {
-    getAllKomik,
-    getKomikById,
-    createKomik,
-    updateKomik,
-    deleteKomik
-};
